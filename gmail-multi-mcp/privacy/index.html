@@ -33,27 +33,29 @@
 <main>
   <p><a href="/gmail-multi-mcp/">← Application information</a></p>
   <h1>Privacy Policy</h1>
-  <p class="meta">gmail-multi-mcp · Effective 27 October 2026</p>
+  <p class="meta">gmail-multi-mcp · Effective 22 December 2026</p>
 
-  <p>This policy explains what the <strong>gmail-multi-mcp</strong> application ("the app") does with information, including information it receives from Google APIs. The app is operated by Valantiq Limited ("we"). It is a personal tool that runs on its owner's own computer, and we do not operate any service that receives users' email.</p>
+  <p>This policy explains what the <strong>gmail-multi-mcp</strong> application ("the app") does with information, including information it receives from Google APIs. The app is operated by Valantiq Limited ("we"). It is a personal tool that runs on its owner's own computer, and we do not operate any service that receives users' email or calendar data.</p>
 
   <h2>1. Information the app accesses</h2>
-  <p>When its owner signs in with Google and approves access, the app can read, through the Gmail API and the single read-only scope <code>https://www.googleapis.com/auth/gmail.readonly</code>:</p>
+  <p>When its owner signs in with Google and approves access, the app can read, through the Gmail API and the Google Calendar API, using three read-only scopes: <code>https://www.googleapis.com/auth/gmail.readonly</code>, <code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code> and <code>https://www.googleapis.com/auth/calendar.events.readonly</code>:</p>
   <ul>
     <li>email messages and conversations (headers and text, and the names, types and sizes of attachments, never the attachment files);</li>
     <li>labels and existing drafts;</li>
-    <li>the email address of the signed-in mailbox.</li>
+    <li>the email address of the signed-in account;</li>
+    <li>the list of calendars the account can see, with their names, time zones and the account's access level;</li>
+    <li>calendar events, including events in calendars others have shared with the account: title, date and time, time zone, location, description, status, organiser, guests' names, email addresses and responses, video-meeting links and the titles of attachments, never the attachment files.</li>
   </ul>
-  <p>The app cannot send, delete, modify, label or archive anything. It requests no other Google permission.</p>
+  <p>The app cannot send, delete, modify, label or archive mail, and cannot create, change, delete or respond to calendar events. It requests no other Google permission.</p>
 
   <h2>2. How the information is used</h2>
-  <p>The app reads email only when the owner asks their AI assistant to search or read mail, and uses it only to return the result of that request to the owner. We do not use Google user data for advertising, for profiling, or to build any database, and we do not sell it.</p>
+  <p>The app reads email and calendar data only when the owner asks their AI assistant to search or read them, and uses them only to return the result of that request to the owner. We do not use Google user data for advertising, for profiling, or to build any database, and we do not sell it.</p>
 
   <h2>3. Where the information goes</h2>
   <ul>
-    <li><strong>No transmission to us.</strong> Email content is processed on the owner's computer. We do not run a server that receives it, and the app does not send it to us.</li>
+    <li><strong>No transmission to us.</strong> Email and calendar content is processed on the owner's computer. We do not run a server that receives it, and the app does not send it to us.</li>
     <li><strong>The owner's AI assistant.</strong> The text the app returns goes to the AI assistant application the owner uses (for example Claude Desktop or Claude Code). That assistant sends the text it is given to its model provider so it can answer, under that provider's own terms and privacy policy and at the owner's direction. We do not control that processing.</li>
-    <li><strong>Google.</strong> The app communicates with Google's servers to sign in and to read mail.</li>
+    <li><strong>Google.</strong> The app communicates with Google's servers to sign in and to read mail and calendars.</li>
     <li>We do not otherwise share, sell or transfer Google user data to anyone, except where required by law.</li>
   </ul>
 
@@ -61,14 +63,14 @@
   <ul>
     <li><strong>Sign-in credential.</strong> A refresh token is stored on the owner's computer, in the operating-system keychain where available, otherwise in a file readable only by the owner. Short-lived access tokens are held in memory only.</li>
     <li><strong>Account list.</strong> A local file lists the owner's account nicknames and email addresses. It contains no secrets.</li>
-    <li><strong>Activity log.</strong> A local log records which tool was used, when, whether it succeeded, the nickname of the account, the number of results and how long the request took. It never contains the content, subjects, senders or search terms of any email.</li>
-    <li>The app does not keep email content after answering a request.</li>
+    <li><strong>Activity log.</strong> A local log records which tool was used, when, whether it succeeded, the nickname of the account, the number of results and how long the request took. It never contains the content, subjects, senders or search terms of any email, or the titles, descriptions, locations, guests or search terms of any calendar event.</li>
+    <li>The app does not keep email or calendar content after answering a request.</li>
   </ul>
 
   <h2>5. Limited Use</h2>
   <p>gmail-multi-mcp's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. In particular:</p>
   <ul>
-    <li>we use Google user data only to provide the user-facing read and search features the owner asks for;</li>
+    <li>we use Google user data only to provide the user-facing features for reading and searching mail and calendars that the owner asks for;</li>
     <li>we do not transfer it to others except as needed to provide those features (as described in section 3), for security or legal reasons, or with the owner's consent;</li>
     <li>we do not use it for serving advertisements;</li>
     <li>we do not allow humans to read it, except with the owner's consent, for security purposes, or to comply with law;</li>
@@ -76,10 +78,10 @@
   </ul>
 
   <h2>6. Retention, deletion and revoking access</h2>
-  <p>The app keeps no email content. To remove an account, the owner can run <code>gmail-multi-mcp auth remove &lt;account&gt;</code>, which removes the stored credential and revokes it at Google. Deleting the configuration folder (<code>~/.config/gmail-multi-mcp</code> by default) removes all of the app's local files (the account list and activity log as well) but not a keychain entry. Access can also be revoked at any time at <code>myaccount.google.com/permissions</code>.</p>
+  <p>The app keeps no email or calendar content. To remove an account, the owner can run <code>gmail-multi-mcp auth remove &lt;account&gt;</code>, which removes the stored credential and revokes it at Google. Deleting the configuration folder (<code>~/.config/gmail-multi-mcp</code> by default) removes all of the app's local files (the account list and activity log as well) but not a keychain entry. Access can also be revoked at any time at <code>myaccount.google.com/permissions</code>.</p>
 
   <h2>7. Security</h2>
-  <p>Credentials are stored in the keychain or in owner-only files, the app communicates with Google over encrypted connections, it logs no credentials or email content, and, while running as an assistant tool, it opens no network port. During the one-time sign-in it briefly listens on this computer only (<code>127.0.0.1</code>) and closes after Google redirects back. No system is perfectly secure, and the app's safety also depends on the security of the owner's own computer.</p>
+  <p>Credentials are stored in the keychain or in owner-only files, the app communicates with Google over encrypted connections, it logs no credentials, email content or calendar content, and, while running as an assistant tool, it opens no network port. During the one-time sign-in it briefly listens on this computer only (<code>127.0.0.1</code>) and closes after Google redirects back. No system is perfectly secure, and the app's safety also depends on the security of the owner's own computer.</p>
 
   <h2>8. Children</h2>
   <p>The app is not directed to children and is not intended for anyone under 16.</p>
