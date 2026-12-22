@@ -23,6 +23,7 @@ User-agent: Diffbot
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Disallow: /gmail-multi-mcp/
+Disallow: /mail-calendar-mcp/
 Disallow: /ai-first-enterprise/
 
 Sitemap: https://valantiq.com/sitemap.xml
